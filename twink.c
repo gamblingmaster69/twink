@@ -10,11 +10,13 @@ int main(void) {
 	InitWindow(0, 0, "twinklib");
 
 	const char *text = "you're a twink";
+	int textSize = 40;
 
-	Rectangle rect = {0,0,40,40};
-	rect.width = MeasureText(text, 40);
+	Rectangle rect = {0,0,textSize,textSize};
+	rect.width = MeasureText(text, textSize);
 	Vector2 rectVel = {4,4};
 
+	int rectVelPosChangeVal = 4;
 
 	Color rectColor = RED;
 	Color textColor = GREEN;
@@ -26,22 +28,22 @@ int main(void) {
 		rect.y += rectVel.y;
 
 		if (rect.x + rect.width > GetScreenWidth()) {
-			rectVel.x = -4;
+			rectVel.x = -rectVelPosChangeVal;
 			randomcolr(&rectColor, &textColor);
 		}
 
 		if (rect.y + rect.height > GetScreenHeight()) {
-			rectVel.y = -4;
+			rectVel.y = -rectVelPosChangeVal;
 			randomcolr(&rectColor, &textColor);
 		}
 		
 		if (rect.x < 0) {
-			rectVel.x = 4;
+			rectVel.x = rectVelPosChangeVal;
 			randomcolr(&rectColor, &textColor);
 		}
 
 		if (rect.y < 0) {
-			rectVel.y = 4;
+			rectVel.y = rectVelPosChangeVal;
 			randomcolr(&rectColor, &textColor);
 		}
 
@@ -49,7 +51,7 @@ int main(void) {
 		ClearBackground(BLANK);
 
 		DrawRectangleRec(rect, rectColor);
-		DrawText(text, rect.x, rect.y, 40, textColor);
+		DrawText(text, rect.x, rect.y, textSize, textColor);
 
 		EndDrawing();
 	}
